@@ -1,0 +1,58 @@
+{
+  "name": "crypto-investing",
+  "version": "0.2.2+codex.20260611134537",
+  "description": "Crypto-native investing workflows for token and protocol diligence, tokenomics, catalysts, market phase classification, crypto ETF flows, DeFi risk, relative value, portfolio monitoring, risk sizing, scoring, reports, and investment memos.",
+  "author": {
+    "name": "Max Barinov",
+    "url": "https://github.com/mbarinov"
+  },
+  "homepage": "https://github.com/mbarinov/codex-plugins/tree/main/plugins/crypto-investing",
+  "repository": "https://github.com/mbarinov/codex-plugins",
+  "license": "Proprietary",
+  "keywords": [
+    "crypto-investing",
+    "crypto",
+    "digital-assets",
+    "tokens",
+    "protocols",
+    "tokenomics",
+    "on-chain",
+    "defi",
+    "airdrop",
+    "relative-value",
+    "etf-flows",
+    "crypto-etf",
+    "outflows",
+    "market-phase",
+    "market-regime",
+    "bull-market",
+    "bear-market",
+    "risk-on",
+    "risk-off",
+    "portfolio-monitoring",
+    "candidate-scoring",
+    "html-report",
+    "portfolio-risk",
+    "investment-memo"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Crypto Investing",
+    "shortDescription": "Crypto-native diligence, market phase, ETF flows, DeFi risk, scoring, monitoring, and reports",
+    "longDescription": "Crypto Investing supports crypto-native investment research for tokens, protocols, ecosystems, tokenomics, catalysts, market phase classification, unlocks, crypto ETF fund flows, on-chain and market-data interpretation, DeFi protocol risk, relative value, candidate scoring, portfolio monitoring, risk sizing, standalone reports, and IC-style memos. It works from user-provided files, pasted data, primary protocol sources, and current public sources when needed. It does not provide personalized financial advice, trade execution, tax, legal, custody, wallet-security, exchange, or transaction instructions.",
+    "developerName": "Max Barinov",
+    "category": "Finance",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#F7931A",
+    "composerIcon": "./assets/composerIcon.svg",
+    "defaultPrompt": [
+      "Classify the current crypto market phase.",
+      "Monitor crypto ETF outflows from this flow file.",
+      "Build an HTML crypto diligence report from these notes."
+    ]
+  }
+}
