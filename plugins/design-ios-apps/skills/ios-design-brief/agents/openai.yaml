@@ -1,0 +1,6 @@
+interface:
+  display_name: "iOS Design Brief"
+  short_description: "Confirm iOS product, device, visual, typography, accessibility, and output context"
+  default_prompt: "Use $ios-design-brief to confirm the iOS design brief before ideation or implementation."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "iOS Ideate"
+  short_description: "Explore HIG-aware iOS design directions before implementation"
+  default_prompt: "Use $ios-ideate to create three iOS-native design directions for this brief."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "iOS Accessibility Audit"
+  short_description: "Audit Dynamic Type, VoiceOver structure, contrast, touch targets, motion, and XCTest accessibility"
+  default_prompt: "Use $ios-accessibility-audit to review this iOS screen or app for accessibility risks."
+policy:
+  allow_implicit_invocation: false

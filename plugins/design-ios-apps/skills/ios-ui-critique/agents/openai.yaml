@@ -1,0 +1,6 @@
+interface:
+  display_name: "iOS UI Critique"
+  short_description: "Critique iOS UI screenshots or mockups for HIG, typography, accessibility, and SwiftUI feasibility"
+  default_prompt: "Use $ios-ui-critique to review this iOS screen with prioritized design findings."
+policy:
+  allow_implicit_invocation: false

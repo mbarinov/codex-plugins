@@ -1,0 +1,6 @@
+interface:
+  display_name: "SwiftUI Design Plan"
+  short_description: "Plan SwiftUI implementation from a selected iOS design with states, previews, typography, and accessibility"
+  default_prompt: "Use $swiftui-design-plan to translate this iOS design into SwiftUI components and verification steps."
+policy:
+  allow_implicit_invocation: false

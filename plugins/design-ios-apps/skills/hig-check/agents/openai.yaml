@@ -1,0 +1,6 @@
+interface:
+  display_name: "HIG Check"
+  short_description: "Check current Apple HIG sources and apply source-linked iOS design guidance"
+  default_prompt: "Use $hig-check to verify current Apple HIG guidance for this iOS design decision."
+policy:
+  allow_implicit_invocation: false

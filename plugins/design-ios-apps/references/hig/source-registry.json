@@ -1,0 +1,46 @@
+{
+  "verifiedAt": "2026-07-02",
+  "note": "Official Apple HIG pages are JavaScript-rendered in many non-browser fetchers. Treat these URLs as source anchors and re-check them in a browser or web-capable tool when current guidance matters.",
+  "sources": [
+    {
+      "topic": "designing-for-ios",
+      "title": "Designing for iOS",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ios"
+    },
+    {
+      "topic": "typography",
+      "title": "Typography",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+    },
+    {
+      "topic": "accessibility",
+      "title": "Accessibility",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+    },
+    {
+      "topic": "layout",
+      "title": "Layout",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+    },
+    {
+      "topic": "buttons",
+      "title": "Buttons",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+    },
+    {
+      "topic": "materials",
+      "title": "Materials",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/materials"
+    },
+    {
+      "topic": "color",
+      "title": "Color",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/color"
+    },
+    {
+      "topic": "xctest-accessibility-audits",
+      "title": "Performing accessibility audits for your app",
+      "url": "https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app"
+    }
+  ]
+}
