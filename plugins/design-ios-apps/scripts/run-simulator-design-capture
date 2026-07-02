@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+const { spawnSync } = require("node:child_process");
+const { mkdirSync, writeFileSync } = require("node:fs");
+const { join, resolve } = require("node:path");
+
+const args = process.argv.slice(2);
+const argValue = (name, fallback = "") => {
+  const index = args.indexOf(name);
+  return index >= 0 ? args[index + 1] : fallback;
+};
+const listValue = (name, fallback) => {
+  const value = argValue(name, "");
+  return value ? value.split(",").map((entry) => entry.trim()).filter(Boolean) : fallback;
+};
+const dryRun = args.includes("--dry-run");
+const outputDir = resolve(argValue("--output", `.design-ios-apps/simulator-captures/${new Date().toISOString().replace(/[:.]/g, "-")}`));
+const device = argValue("--device", "booted");
+const scheme = argValue("--scheme", "");
+const states = listValue("--states", ["primary"]);
+const colorSchemes = listValue("--color-schemes", ["light", "dark"]);
+const contentSizeCategories = listValue("--content-sizes", ["default", "large", "accessibilityExtraLarge"]);
+
+function run(command, commandArgs) {
+  const rendered = [command, ...commandArgs].join(" ");
+  if (dryRun) return { command: rendered, status: "dry-run", stdout: "", stderr: "", exitCode: 0 };
+  const result = spawnSync(command, commandArgs, { encoding: "utf8" });
+  return { command: rendered, status: result.status === 0 ? "passed" : "failed", stdout: result.stdout || "", stderr: result.stderr || "", exitCode: result.status ?? 1 };
+}
+
+const slug = (value) => value.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
+mkdirSync(outputDir, { recursive: true });
+
+const commands = [run("xcrun", ["simctl", "list", "devices", "booted", "-j"])];
+const artifacts = [];
+for (const state of states) {
+  for (const colorScheme of colorSchemes) {
+    commands.push(run("xcrun", ["simctl", "ui", device, "appearance", colorScheme]));
+    for (const contentSizeCategory of contentSizeCategories) {
+      commands.push(run("xcrun", ["simctl", "ui", device, "content_size", contentSizeCategory]));
+      const screenshotPath = join(outputDir, `${slug(state)}-${slug(colorScheme)}-${slug(contentSizeCategory)}.png`);
+      const screenshot = run("xcrun", ["simctl", "io", device, "screenshot", screenshotPath]);
+      commands.push(screenshot);
+      artifacts.push({ state, colorScheme, contentSizeCategory, screenshotPath, screenshotStatus: screenshot.status });
+    }
+  }
+}
+
+const passedScreenshots = artifacts.filter((artifact) => artifact.screenshotStatus === "passed").length;
+const manifest = {
+  tool: "run-simulator-design-capture",
+  createdAt: new Date().toISOString(),
+  scheme,
+  device,
+  dryRun,
+  outputDir,
+  matrix: { states, colorSchemes, contentSizeCategories },
+  artifacts,
+  commands,
+  result: passedScreenshots > 0 || dryRun ? "captured" : "blocked",
+  notes: [
+    "Captures screenshots with simctl. Use XcodeBuildMCP UI description tools separately when UI-tree evidence is required.",
+    "Appearance or content-size command failures are preserved in commands instead of hidden."
+  ]
+};
+const manifestPath = join(outputDir, "simulator-design-capture-manifest.json");
+writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+console.log(JSON.stringify({ tool: manifest.tool, result: manifest.result, outputDir, manifestPath, artifactCount: artifacts.length, passedScreenshots }, null, 2));
+process.exit(manifest.result === "captured" ? 0 : 1);

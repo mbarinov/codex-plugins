@@ -5,42 +5,66 @@
     {
       "topic": "designing-for-ios",
       "title": "Designing for iOS",
-      "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ios"
+      "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ios",
+      "lastCheckedAt": "2026-07-02T09:53:20.922Z",
+      "lastStatusCode": 200,
+      "contentHash": "2beac8d33fc73e981182b112e0fcfe495c1c8eab170f48ff82e4f0c65a601729"
     },
     {
       "topic": "typography",
       "title": "Typography",
-      "url": "https://developer.apple.com/design/human-interface-guidelines/typography"
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "lastCheckedAt": "2026-07-02T09:53:20.922Z",
+      "lastStatusCode": 200,
+      "contentHash": "b927d6cdfa1ef1bff3d7401bad63ee12e767ccb03567da4ba0543b93246b9503"
     },
     {
       "topic": "accessibility",
       "title": "Accessibility",
-      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility"
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+      "lastCheckedAt": "2026-07-02T09:53:20.922Z",
+      "lastStatusCode": 200,
+      "contentHash": "50e0f4d6d864b9a4f31a7a0cd19fed4eec1d3f147f566b5430801cc1127372b9"
     },
     {
       "topic": "layout",
       "title": "Layout",
-      "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+      "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+      "lastCheckedAt": "2026-07-02T09:53:20.922Z",
+      "lastStatusCode": 200,
+      "contentHash": "8add986a5defcd8bb64a71a37af1627835f5dd841c11684a53ee52466925e987"
     },
     {
       "topic": "buttons",
       "title": "Buttons",
-      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+      "lastCheckedAt": "2026-07-02T09:53:20.922Z",
+      "lastStatusCode": 200,
+      "contentHash": "ea2e2ace3de3cf4fc94466e34e93312a18b50f5263b79dd940fae725a5ae4d9b"
     },
     {
       "topic": "materials",
       "title": "Materials",
-      "url": "https://developer.apple.com/design/human-interface-guidelines/materials"
+      "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "lastCheckedAt": "2026-07-02T09:53:20.922Z",
+      "lastStatusCode": 200,
+      "contentHash": "d66d347f06d1112975073b573a5730ca0077e039114a41f7ad5b247ba1406684"
     },
     {
       "topic": "color",
       "title": "Color",
-      "url": "https://developer.apple.com/design/human-interface-guidelines/color"
+      "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+      "lastCheckedAt": "2026-07-02T09:53:20.922Z",
+      "lastStatusCode": 200,
+      "contentHash": "cfc81b574679ff9b52d959d69eaeb8c68226770b613cf28fa80a15b5e03098e5"
     },
     {
       "topic": "xctest-accessibility-audits",
       "title": "Performing accessibility audits for your app",
-      "url": "https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app"
+      "url": "https://developer.apple.com/documentation/accessibility/performing-accessibility-audits-for-your-app",
+      "lastCheckedAt": "2026-07-02T09:53:20.922Z",
+      "lastStatusCode": 200,
+      "contentHash": "6dba53ce52d8836213b66b2ddde6786c3d2ccd6f370b9912507d1daf8cd191f4"
     }
   ]
 }

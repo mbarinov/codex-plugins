@@ -6,6 +6,6 @@
   ],
   "command": [
     "node",
-    "../scripts/emit-ios-design-metric-pack.js"
+    "../scripts/emit-ios-design-metric-pack"
   ]
 }

@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+const { createHash } = require("node:crypto");
+const http = require("node:http");
+const https = require("node:https");
+const { readFileSync, writeFileSync } = require("node:fs");
+const { join } = require("node:path");
+
+const registryPath = join(__dirname, "..", "references", "hig", "source-registry.json");
+const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+const update = process.argv.includes("--update");
+
+function fetchUrl(url, redirectsRemaining = 3) {
+  return new Promise((resolve) => {
+    const client = url.startsWith("http://") ? http : https;
+    const request = client.request(url, { method: "GET", headers: { "User-Agent": "design-ios-apps-hig-source-check/0.1" } }, (response) => {
+      const statusCode = response.statusCode || 0;
+      const location = response.headers.location;
+      if (location && statusCode >= 300 && statusCode < 400 && redirectsRemaining > 0) {
+        response.resume();
+        resolve(fetchUrl(new URL(location, url).toString(), redirectsRemaining - 1));
+        return;
+      }
+      const chunks = [];
+      response.on("data", (chunk) => chunks.push(chunk));
+      response.on("end", () => {
+        const body = Buffer.concat(chunks);
+        resolve({
+          url,
+          finalUrl: url,
+          statusCode,
+          contentBytes: body.length,
+          contentHash: createHash("sha256").update(body).digest("hex")
+        });
+      });
+      response.resume();
+    });
+    request.on("error", (error) => resolve({ url, error: error.message }));
+    request.setTimeout(10000, () => request.destroy(new Error("timeout")));
+    request.end();
+  });
+}
+
+(async () => {
+  const checkedAt = new Date().toISOString();
+  const results = [];
+  for (const source of registry.sources) {
+    const result = await fetchUrl(source.url);
+    results.push({
+      topic: source.topic,
+      title: source.title,
+      previousContentHash: source.contentHash || "",
+      hashChanged: Boolean(source.contentHash && result.contentHash && source.contentHash !== result.contentHash),
+      ...result
+    });
+  }
+
+  if (update) {
+    const byTopic = new Map(results.map((result) => [result.topic, result]));
+    registry.verifiedAt = checkedAt.slice(0, 10);
+    registry.sources = registry.sources.map((source) => {
+      const result = byTopic.get(source.topic);
+      if (!result || result.error) return source;
+      return {
+        topic: source.topic,
+        title: source.title,
+        url: source.url,
+        lastCheckedAt: checkedAt,
+        lastStatusCode: result.statusCode,
+        contentHash: result.contentHash
+      };
+    });
+    writeFileSync(registryPath, `${JSON.stringify(registry, null, 2)}\n`);
+  }
+
+  console.log(JSON.stringify({ checkedAt, registryVerifiedAt: registry.verifiedAt, updatedRegistry: update, results }, null, 2));
+})();

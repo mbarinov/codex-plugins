@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+const { readdirSync, readFileSync, statSync } = require("node:fs");
+const { basename, extname, join } = require("node:path");
+
+const args = process.argv.slice(2);
+const target = args[0];
+const minIndex = args.indexOf("--min-score");
+const minScore = minIndex >= 0 ? Number(args[minIndex + 1]) : 70;
+if (!target) {
+  console.error("Usage: score-ios-design-report <report-file-or-directory> [--min-score 70]");
+  process.exit(2);
+}
+
+const rubric = JSON.parse(readFileSync(join(__dirname, "..", "eval", "quality-rubric.json"), "utf8"));
+const criteria = rubric.criteria || [];
+const allowedExtensions = new Set([".md", ".txt", ".json"]);
+
+function collectReportFiles(filePath) {
+  const stat = statSync(filePath);
+  if (stat.isFile()) return allowedExtensions.has(extname(filePath)) ? [filePath] : [];
+  if (!stat.isDirectory()) return [];
+  return readdirSync(filePath).flatMap((entry) => collectReportFiles(join(filePath, entry)));
+}
+
+function scoreFile(filePath) {
+  const text = readFileSync(filePath, "utf8").toLowerCase();
+  const scoredCriteria = criteria.map((criterion) => {
+    const matchedTerms = (criterion.terms || []).filter((term) => text.includes(term.toLowerCase()));
+    return { id: criterion.id, weight: criterion.weight, matchedTerms, score: matchedTerms.length > 0 ? criterion.weight : 0 };
+  });
+  return {
+    path: filePath,
+    name: basename(filePath),
+    score: scoredCriteria.reduce((sum, criterion) => sum + criterion.score, 0),
+    maxScore: criteria.reduce((sum, criterion) => sum + criterion.weight, 0),
+    criteria: scoredCriteria
+  };
+}
+
+let reports = [];
+try {
+  reports = collectReportFiles(target).map(scoreFile);
+} catch (error) {
+  console.error(JSON.stringify({ tool: "score-ios-design-report", target, error: error.message }, null, 2));
+  process.exit(2);
+}
+
+const bestScore = reports.reduce((best, report) => Math.max(best, report.score), 0);
+const passed = reports.length > 0 && bestScore >= minScore;
+console.log(JSON.stringify({ tool: "score-ios-design-report", target, minScore, reportCount: reports.length, bestScore, passed, reports }, null, 2));
+process.exit(passed ? 0 : 1);

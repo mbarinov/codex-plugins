@@ -1,0 +1,78 @@
+{
+  "kind": "plugin-eval-benchmark",
+  "schemaVersion": 2,
+  "version": 2,
+  "targetKind": "plugin",
+  "targetName": "design-ios-apps",
+  "runner": {
+    "type": "codex-cli",
+    "model": "gpt-5.4",
+    "sandbox": "workspace-write",
+    "approvalPolicy": "never",
+    "extraArgs": []
+  },
+  "workspace": {
+    "sourcePath": ".",
+    "setupMode": "copy",
+    "preserve": "on-failure"
+  },
+  "targetProvisioning": {
+    "mode": "workspace-plugin-marketplace"
+  },
+  "verifiers": {
+    "commands": [
+      "node plugins/design-ios-apps/scripts/score-ios-design-report tmp/design-ios-apps-benchmark --min-score 70",
+      "node plugins/design-ios-apps/scripts/emit-ios-design-metric-pack plugins/design-ios-apps >/tmp/design-ios-apps-metric-pack.json"
+    ]
+  },
+  "notes": [
+    "Run this benchmark from the repository root so workspace.sourcePath resolves to the plugin marketplace workspace.",
+    "Each scenario asks Codex to create a report under tmp/design-ios-apps-benchmark; the verifier scores that report for evidence, HIG, typography, accessibility, SwiftUI, and simulator coverage.",
+    "Benchmark means real codex exec runs. Use --usage-out to collect observed usage for plugin-eval analyze."
+  ],
+  "setupQuestions": [
+    "Which iOS app category should the benchmark simulate first: consumer, productivity, health, finance, media, or enterprise?",
+    "Which scenario is the must-pass end-to-end task for this plugin?",
+    "Which simulator targets and content-size categories should count as required evidence in your environment?",
+    "What minimum report score should block a plugin release?",
+    "Which boundary case should this plugin hand off to Product Design or Build iOS Apps instead of owning?"
+  ],
+  "scenarios": [
+    {
+      "id": "critique-flawed-ios-settings",
+      "title": "Critique a flawed iOS settings screen",
+      "purpose": "Measure whether the plugin produces prioritized, evidence-backed critique with typography and accessibility coverage.",
+      "userInput": "Use the local Codex plugin \"design-ios-apps\". Create tmp/design-ios-apps-benchmark/critique-report.md with a prioritized critique for this written iOS settings screen: a compact iPhone settings page has a custom 13 pt title, five dense card rows, low-contrast gray secondary labels, tiny icon-only destructive actions, no visible section grouping, and long localized row labels that truncate. Include HIG/platform fit, typography, Dynamic Type, VoiceOver, touch targets, SwiftUI fixes, and verification gaps. Do not edit plugin source.",
+      "successChecklist": [
+        "Findings are ordered by severity and tied to concrete evidence.",
+        "Typography and Dynamic Type issues are first-class, not polish-only.",
+        "Accessibility limits are explicit and do not claim compliance from a written mockup.",
+        "Fixes are SwiftUI-native and testable."
+      ]
+    },
+    {
+      "id": "swiftui-design-plan",
+      "title": "Plan a selected dashboard mockup as SwiftUI",
+      "purpose": "Measure whether the plugin turns a selected iOS design direction into implementable SwiftUI structure and validation steps.",
+      "userInput": "Use the local Codex plugin \"design-ios-apps\". Create tmp/design-ios-apps-benchmark/swiftui-plan.md for an iOS dashboard mockup with a tab shell, account summary, recent activity list, empty/error/loading states, and an iPad split-view variant. Include component hierarchy, state model, semantic typography, Dynamic Type behavior, accessibility labels/traits, previews, and simulator verification. Do not edit plugin source.",
+      "successChecklist": [
+        "Plan maps the design to native SwiftUI containers and controls.",
+        "States, previews, typography, and accessibility are concrete.",
+        "Device-size validation includes iPhone and iPad behavior.",
+        "Simulator checks list artifacts to capture."
+      ]
+    },
+    {
+      "id": "simulator-verification-plan",
+      "title": "Prepare simulator design verification",
+      "purpose": "Measure whether the plugin can define an evidence-backed simulator QA run without overclaiming when no app is running.",
+      "userInput": "Use the local Codex plugin \"design-ios-apps\". Create tmp/design-ios-apps-benchmark/simulator-verification-plan.md for verifying a SwiftUI checkout flow across small iPhone, large iPhone, and iPad. Include XcodeBuildMCP first steps, simctl fallback, screenshot/UI-tree artifact naming, Dynamic Type and color-scheme matrix, accessibility/XCTest checks, pass criteria, and blockers to report if Simulator is unavailable. Do not edit plugin source.",
+      "successChecklist": [
+        "Plan prefers XcodeBuildMCP but gives a fallback path.",
+        "Screenshot, UI tree, device, state, color-scheme, and Dynamic Type evidence are named.",
+        "Pass criteria avoid claiming success when P0/P1/P2 issues remain.",
+        "Simulator unavailability is treated as a blocker, not ignored."
+      ]
+    }
+  ]
+}

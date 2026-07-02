@@ -19,12 +19,12 @@ Use this when the answer depends on current Apple Human Interface Guidelines, pl
 
 ## Freshness
 
-The source registry records the plugin author's last verification date. It is not a substitute for checking current Apple pages when the user asks for latest guidance or when new iOS releases are involved.
+The source registry records the plugin author's last verification date and content hashes for official Apple source pages. Hashes are change signals, not a substitute for reading the current Apple page when the user asks for latest guidance or when new iOS releases are involved.
 
 Use:
 
 ```bash
-node plugins/design-ios-apps/scripts/refresh-hig-sources.mjs
+node plugins/design-ios-apps/scripts/refresh-hig-sources
 ```
 
-to check whether registered Apple URLs are reachable.
+to check source status and content-hash drift. Use `--update` after a human review of changed guidance to refresh the registry.

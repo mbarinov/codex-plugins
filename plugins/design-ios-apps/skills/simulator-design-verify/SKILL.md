@@ -17,7 +17,11 @@ Prefer XcodeBuildMCP tools when available.
 4. Capture screenshots and UI descriptions for each target state.
 5. Save evidence paths and summarize blockers.
 
-If XcodeBuildMCP is not available, provide the equivalent manual commands and name the verification gap.
+If XcodeBuildMCP is not available, use the local `simctl` helper for screenshot evidence and name the missing UI-tree verification gap:
+
+```bash
+node plugins/design-ios-apps/scripts/run-simulator-design-capture --device booted --states primary,loading,error --output .design-ios-apps/captures
+```
 
 ## Verification Matrix
 
@@ -37,6 +41,7 @@ Minimum default matrix:
 - Compare the same viewport, state, data, color scheme, content size category, and orientation.
 - Do not judge from separate mental screenshots. Put reference and implementation evidence side by side when possible.
 - Use `scripts/compare-screenshots.mjs` only for exact byte/hash comparison; use visual inspection for design quality.
+- Use `scripts/run-simulator-design-capture` to produce a capture manifest when only `simctl` is available.
 
 ## Output
 

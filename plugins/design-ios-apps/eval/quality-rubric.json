@@ -1,0 +1,55 @@
+{
+  "name": "ios-design-output-quality-rubric",
+  "version": "1.0.0",
+  "minimumPassingScore": 70,
+  "criteria": [
+    {
+      "id": "prioritized-findings",
+      "weight": 15,
+      "terms": ["P0", "P1", "P2", "finding", "severity"],
+      "description": "Findings are prioritized by user impact rather than taste."
+    },
+    {
+      "id": "evidence-discipline",
+      "weight": 15,
+      "terms": ["evidence", "impact", "fix", "gap", "limit"],
+      "description": "Claims are tied to visible evidence, code evidence, simulator evidence, or explicit gaps."
+    },
+    {
+      "id": "hig-platform-fit",
+      "weight": 10,
+      "terms": ["HIG", "Human Interface Guidelines", "platform", "Apple"],
+      "description": "Apple platform conventions and source freshness are considered."
+    },
+    {
+      "id": "typography-dynamic-type",
+      "weight": 15,
+      "terms": ["typography", "Dynamic Type", "truncation", "semantic text", "line"],
+      "description": "Typography, hierarchy, scaling, and truncation are treated as first-class surfaces."
+    },
+    {
+      "id": "accessibility",
+      "weight": 15,
+      "terms": ["accessibility", "VoiceOver", "contrast", "touch target", "trait", "label"],
+      "description": "VoiceOver structure, contrast, target size, labels, traits, and evidence limits are covered."
+    },
+    {
+      "id": "swiftui-feasibility",
+      "weight": 10,
+      "terms": ["SwiftUI", "component", "state", "preview", "semantic"],
+      "description": "Recommendations map to native SwiftUI implementation and preview strategy."
+    },
+    {
+      "id": "simulator-verification",
+      "weight": 15,
+      "terms": ["Simulator", "screenshot", "UI tree", "device", "iPad", "iPhone"],
+      "description": "Verification names the devices, states, screenshots, and UI-tree evidence needed."
+    },
+    {
+      "id": "pass-boundaries",
+      "weight": 5,
+      "terms": ["passed", "blocked", "verification gap", "blocker", "residual"],
+      "description": "The result does not overclaim success when evidence is missing."
+    }
+  ]
+}

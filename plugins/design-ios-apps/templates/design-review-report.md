@@ -37,4 +37,4 @@
 
 ## Result
 
-final result: blocked
+final result: pending | passed | blocked

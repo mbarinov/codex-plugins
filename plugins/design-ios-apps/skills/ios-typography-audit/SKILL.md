@@ -17,6 +17,7 @@ Start with `../../references/hig/checklists/typography.md`. Check current Apple 
 - Dynamic Type: text scales without clipping, overlap, or unusable rows.
 - SwiftUI implementation: semantic text styles, `@ScaledMetric`, project tokens, and accessible labels.
 - Fixed-size risks: hard-coded `.font(.system(size:))`, fixed-height text containers, brittle `.lineLimit(1)`, excessive `.minimumScaleFactor`.
+- UIKit risks: raw `UIFont.systemFont(ofSize:)`, unscaled custom fonts, and labels that do not use preferred text styles or `UIFontMetrics`.
 - Readability: line length, spacing, contrast, text density, wrapping, localization expansion.
 - Custom fonts: licensing, availability, fallback, scaling behavior, and whether they fit iOS conventions.
 
@@ -25,10 +26,10 @@ Start with `../../references/hig/checklists/typography.md`. Check current Apple 
 For SwiftUI code, run:
 
 ```bash
-node plugins/design-ios-apps/scripts/check-swiftui-typography.mjs <path-to-swift-source-or-project>
+node plugins/design-ios-apps/scripts/check-swiftui-typography <path-to-swift-source-or-project>
 ```
 
-Use the script as a signal, not a substitute for visual review.
+The scanner covers common SwiftUI and UIKit font-size, fixed-size, truncation, and Dynamic Type range risks. Use it as a signal, not a substitute for visual review.
 
 ## Output
 
