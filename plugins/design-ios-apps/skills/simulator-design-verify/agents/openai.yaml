@@ -1,0 +1,6 @@
+interface:
+  display_name: "Simulator Design Verify"
+  short_description: "Verify iOS UI in Simulator with screenshots, UI tree, devices, Dynamic Type, and accessibility evidence"
+  default_prompt: "Use $simulator-design-verify to verify this app in Simulator across devices and Dynamic Type."
+policy:
+  allow_implicit_invocation: false

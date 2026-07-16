@@ -1,0 +1,51 @@
+{
+  "name": "design-ios-apps",
+  "version": "0.1.0",
+  "description": "HIG-aware iOS app design workflows for SwiftUI ideation, critique, accessibility, typography, implementation planning, and simulator verification.",
+  "author": {
+    "name": "Max Barinov",
+    "url": "https://github.com/mbarinov"
+  },
+  "homepage": "https://github.com/mbarinov/codex-plugins/tree/main/plugins/design-ios-apps",
+  "repository": "https://github.com/mbarinov/codex-plugins",
+  "license": "Proprietary",
+  "keywords": [
+    "ios",
+    "swiftui",
+    "design",
+    "human-interface-guidelines",
+    "hig",
+    "accessibility",
+    "typography",
+    "dynamic-type",
+    "voiceover",
+    "xcode",
+    "simulator",
+    "ui-critique",
+    "design-qa"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Design iOS Apps",
+    "shortDescription": "Design, critique, and verify SwiftUI iOS apps against HIG, accessibility, and simulator evidence",
+    "longDescription": "Design iOS Apps helps turn product ideas, screenshots, mockups, and running simulator screens into high-quality SwiftUI-first iOS and iPadOS app experiences. It provides Apple Human Interface Guidelines-aware design guidance, typography checks, accessibility review, implementation planning, and simulator verification across device sizes, Dynamic Type, color schemes, and common states. It composes with existing Product Design and Build iOS Apps workflows when available, while owning iOS-specific critique, HIG freshness discipline, and evidence-backed design QA.",
+    "developerName": "Max Barinov",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/mbarinov/codex-plugins/tree/main/plugins/design-ios-apps",
+    "privacyPolicyURL": "https://github.com/mbarinov/codex-plugins/blob/main/plugins/design-ios-apps/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/mbarinov/codex-plugins/blob/main/plugins/design-ios-apps/TERMS.md",
+    "brandColor": "#0A84FF",
+    "composerIcon": "./assets/composerIcon.svg",
+    "defaultPrompt": [
+      "Critique this iOS screen for HIG, typography, and accessibility.",
+      "Plan this selected design as SwiftUI components and states.",
+      "Verify this SwiftUI app in Simulator across device sizes."
+    ]
+  }
+}

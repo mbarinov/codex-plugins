@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+const { readdirSync, readFileSync, statSync } = require("node:fs");
+const { basename, extname, join } = require("node:path");
+
+const target = process.argv[2];
+if (!target) {
+  console.error("Usage: check-swiftui-typography <swift-file-or-directory>");
+  process.exit(2);
+}
+
+const ignoredDirectories = new Set([".git", ".build", "build", "DerivedData", "Pods", "Carthage", "node_modules"]);
+
+function collectSwiftFiles(filePath) {
+  const stat = statSync(filePath);
+  if (stat.isFile()) return extname(filePath) === ".swift" ? [filePath] : [];
+  if (!stat.isDirectory()) return [];
+  return readdirSync(filePath).flatMap((entry) => {
+    if (ignoredDirectories.has(basename(entry))) return [];
+    return collectSwiftFiles(join(filePath, entry));
+  });
+}
+
+const checks = [
+  ["raw-system-font-size", "warning", /\.font\s*\(\s*\.system\s*\(\s*size\s*:/, "Raw `.font(.system(size:))` can bypass semantic Dynamic Type unless scaling is handled."],
+  ["raw-font-system-size", "warning", /\bFont\.system\s*\(\s*size\s*:/, "`Font.system(size:)` needs an explicit Dynamic Type scaling strategy."],
+  ["custom-font", "warning", /(?:\.font\s*\(\s*\.custom\s*\(|\bFont\.custom\s*\()/, "Custom fonts need explicit scaling, fallback, and legibility checks."],
+  ["uikit-system-font-size", "warning", /\bUIFont\.systemFont\s*\(\s*ofSize\s*:/, "`UIFont.systemFont(ofSize:)` can bypass preferred text styles unless UIFontMetrics is used."],
+  ["uikit-custom-font-size", "warning", /\bUIFont\s*\(\s*name\s*:[^)]*size\s*:/, "UIKit custom fonts need UIFontMetrics scaling and fallback handling."],
+  ["single-line-limit", "warning", /\.lineLimit\s*\(\s*1\s*\)/, "`.lineLimit(1)` can hide meaningful text under Dynamic Type or localization."],
+  ["minimum-scale-factor", "info", /\.minimumScaleFactor\s*\(/, "Minimum scale factors should not be the primary large-text strategy."],
+  ["allows-tightening", "info", /\.allowsTightening\s*\(/, "Tightening should not replace wrapping or reflow for important text."],
+  ["fixed-size", "warning", /\.fixedSize\s*\(/, "`.fixedSize` can defeat wrapping or cause overflow at larger content sizes."],
+  ["fixed-height-frame", "warning", /\.frame\s*\([^)]*height\s*:/, "Fixed-height containers can clip scaled text."],
+  ["dynamic-type-range", "info", /\.dynamicTypeSize\s*\(/, "Explicit Dynamic Type ranges should be justified and checked at accessibility sizes."]
+].map(([id, severity, pattern, message]) => ({ id, severity, pattern, message }));
+
+let files = [];
+try {
+  files = collectSwiftFiles(target);
+} catch (error) {
+  console.error(JSON.stringify({ tool: "check-swiftui-typography", target, error: error.message }, null, 2));
+  process.exit(2);
+}
+
+const findings = [];
+for (const file of files) {
+  readFileSync(file, "utf8").split(/\r?\n/).forEach((line, index) => {
+    for (const check of checks) {
+      if (check.pattern.test(line)) findings.push({ ...check, file, line: index + 1, snippet: line.trim() });
+    }
+  });
+}
+
+console.log(JSON.stringify({
+  tool: "check-swiftui-typography",
+  target,
+  scannedFileCount: files.length,
+  checkCount: checks.length,
+  findingCount: findings.length,
+  findings
+}, null, 2));

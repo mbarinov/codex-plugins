@@ -1,8 +1,8 @@
 # mbarinov Codex Plugins
 
-A personal marketplace for Codex plugins I use to make research workflows sharper, more repeatable, and easier to start.
+A personal marketplace for Codex plugins I use to make research, design, and build workflows sharper, more repeatable, and easier to start.
 
-Right now the marketplace includes one plugin: **Crypto Investing**.
+Right now the marketplace includes two plugins: **Crypto Investing** and **Design iOS Apps**.
 
 ## 🚀 Install
 
@@ -16,6 +16,12 @@ Install the Crypto Investing plugin:
 
 ```bash
 codex plugin add crypto-investing@mbarinov-codex-plugins
+```
+
+Install the Design iOS Apps plugin:
+
+```bash
+codex plugin add design-ios-apps@mbarinov-codex-plugins
 ```
 
 After installing, start a new Codex thread so the plugin loads cleanly.
@@ -35,6 +41,21 @@ It is built for questions like:
 - Can these notes become a clean investment memo?
 
 It is research support only. It does **not** give buy/sell instructions, execute trades, handle wallets, provide custody guidance, or replace legal, tax, or financial advice.
+
+## 📱 Design iOS Apps
+
+**Design iOS Apps** helps design, critique, plan, and verify SwiftUI-first iOS and iPadOS app experiences against Apple Human Interface Guidelines, typography quality, accessibility, and Simulator evidence.
+
+It is built for questions like:
+
+- Does this iOS screen follow Apple platform conventions?
+- Is the typography hierarchy clear and resilient under Dynamic Type?
+- What are the VoiceOver, contrast, touch target, and reduced-motion risks?
+- How should this selected mockup become SwiftUI components, states, and previews?
+- Does this running SwiftUI app hold up across iPhone and iPad simulators?
+- What screenshots and UI-tree evidence should we capture before calling the design done?
+
+It composes with existing Product Design and Build iOS Apps workflows when available, while owning the iOS-specific HIG, typography, accessibility, and simulator-design-verification layer.
 
 ## ✨ Example Prompts
 
@@ -74,11 +95,30 @@ Write a memo:
 @Crypto Investing Turn these notes and tables into a crypto investment committee memo. Keep source freshness and open questions explicit.
 ```
 
+Critique an iOS screen:
+
+```text
+@Design iOS Apps Critique this iOS settings screen for HIG fit, typography, Dynamic Type, VoiceOver risks, and SwiftUI fixes.
+```
+
+Plan SwiftUI implementation:
+
+```text
+@Design iOS Apps Plan this selected mockup as SwiftUI components, state, previews, accessibility, typography, and Simulator verification.
+```
+
+Verify in Simulator:
+
+```text
+@Design iOS Apps Verify this SwiftUI app in Simulator across iPhone and iPad sizes, Dynamic Type, and accessibility.
+```
+
 ## 📦 What’s Inside
 
 ```text
 .agents/plugins/marketplace.json
 plugins/crypto-investing/
+plugins/design-ios-apps/
 ```
 
 Marketplace name:
@@ -86,4 +126,3 @@ Marketplace name:
 ```text
 mbarinov-codex-plugins
 ```
-

@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 work/
 outputs/
+plugins/*/.plugin-eval/runs/
+plugins/*/.plugin-eval/*.jsonl

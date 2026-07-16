@@ -1,0 +1,21 @@
+{
+  "project": "",
+  "workspace": "",
+  "scheme": "",
+  "configuration": "Debug",
+  "simulators": [],
+  "states": [],
+  "colorSchemes": [
+    "light",
+    "dark"
+  ],
+  "contentSizeCategories": [
+    "default",
+    "large",
+    "accessibilityExtraLarge"
+  ],
+  "artifacts": {
+    "screenshots": [],
+    "uiDescriptions": []
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ios-design-plugin-rubric",
+  "version": "1.0.0",
+  "supportedTargetKinds": [
+    "plugin"
+  ],
+  "command": [
+    "node",
+    "../scripts/emit-ios-design-metric-pack"
+  ]
+}

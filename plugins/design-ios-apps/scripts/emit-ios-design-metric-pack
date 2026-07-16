@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+const fs = require("fs");
+const path = require("path");
+const target = process.argv[2] || process.env.PLUGIN_EVAL_TARGET;
+if (!target) {
+  console.error("Usage: emit-ios-design-metric-pack <target>");
+  process.exit(2);
+}
+const exists = (relativePath) => fs.existsSync(path.join(target, relativePath));
+const read = (relativePath) => fs.readFileSync(path.join(target, relativePath), "utf8");
+const readJson = (relativePath) => JSON.parse(read(relativePath));
+
+const requiredSkills = [
+  "skills/index/SKILL.md",
+  "skills/ios-design-brief/SKILL.md",
+  "skills/ios-ideate/SKILL.md",
+  "skills/ios-ui-critique/SKILL.md",
+  "skills/ios-typography-audit/SKILL.md",
+  "skills/ios-accessibility-audit/SKILL.md",
+  "skills/swiftui-design-plan/SKILL.md",
+  "skills/simulator-design-verify/SKILL.md",
+  "skills/hig-check/SKILL.md"
+];
+const checks = requiredSkills.map((skill) => ({
+  id: `ios-design-required-${path.basename(path.dirname(skill))}`,
+  category: "ios-design",
+  severity: exists(skill) ? "info" : "error",
+  status: exists(skill) ? "pass" : "fail",
+  message: exists(skill) ? `${skill} is present.` : `${skill} is missing.`,
+  evidence: [skill],
+  remediation: exists(skill) ? [] : [`Add ${skill}.`]
+}));
+
+for (const [file, label] of [
+  [".plugin-eval/benchmark.json", "Native plugin-eval benchmark config"],
+  ["references/hig/source-registry.json", "Apple HIG source registry"],
+  ["references/hig/checklists/typography.md", "Typography checklist"],
+  ["references/hig/checklists/accessibility.md", "Accessibility checklist"],
+  ["references/rubrics/simulator-verification.md", "Simulator verification rubric"],
+  ["templates/accessibility-audit-uitest.swift", "XCTest accessibility audit template"],
+  ["scripts/check-swiftui-typography", "SwiftUI typography static scan helper"],
+  ["scripts/run-simulator-design-capture", "Executable Simulator screenshot capture helper"],
+  ["scripts/score-ios-design-report", "Output quality scoring helper"],
+  ["eval/quality-rubric.json", "Output quality rubric"]
+]) {
+  checks.push({
+    id: `ios-design-artifact-${path.basename(file).replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`,
+    category: "ios-design",
+    severity: exists(file) ? "info" : "warning",
+    status: exists(file) ? "pass" : "warn",
+    message: exists(file) ? `${label} is present.` : `${label} is missing.`,
+    evidence: [file],
+    remediation: exists(file) ? [] : [`Add ${file}.`]
+  });
+}
+
+if (exists(".plugin-eval/benchmark.json")) {
+  const benchmark = readJson(".plugin-eval/benchmark.json");
+  const sourcePath = benchmark.workspace?.sourcePath || "";
+  const ok = benchmark.kind === "plugin-eval-benchmark" && benchmark.schemaVersion === 2;
+  checks.push({ id: "ios-design-benchmark-native-config", category: "ios-design", severity: ok ? "info" : "warning", status: ok ? "pass" : "warn", message: "Native plugin-eval benchmark config uses the current schema.", evidence: [".plugin-eval/benchmark.json"], remediation: ok ? [] : ["Regenerate the benchmark config."] });
+  checks.push({ id: "ios-design-benchmark-portable-source-path", category: "ios-design", severity: path.isAbsolute(sourcePath) ? "warning" : "info", status: path.isAbsolute(sourcePath) ? "warn" : "pass", message: path.isAbsolute(sourcePath) ? "Benchmark workspace.sourcePath is absolute." : "Benchmark workspace.sourcePath is portable.", evidence: [`.plugin-eval/benchmark.json workspace.sourcePath=${sourcePath}`], remediation: path.isAbsolute(sourcePath) ? ["Use a relative workspace.sourcePath."] : [] });
+}
+
+if (exists("references/hig/source-registry.json")) {
+  const missing = (readJson("references/hig/source-registry.json").sources || []).filter((source) => !source.contentHash);
+  checks.push({ id: "ios-design-hig-content-hashes", category: "ios-design", severity: missing.length ? "warning" : "info", status: missing.length ? "warn" : "pass", message: missing.length ? `${missing.length} registered Apple sources are missing content hashes.` : "All registered Apple sources include content hashes.", evidence: missing.map((source) => source.topic), remediation: missing.length ? ["Run `node scripts/refresh-hig-sources --update` after reviewing current Apple guidance."] : [] });
+}
+
+if (exists("scripts/check-swiftui-typography")) {
+  const scanner = read("scripts/check-swiftui-typography");
+  const missing = ["UIFont", "fixedSize", "dynamicTypeSize", "Font.system"].filter((term) => !scanner.includes(term));
+  checks.push({ id: "ios-design-typography-scanner-depth", category: "ios-design", severity: missing.length ? "warning" : "info", status: missing.length ? "warn" : "pass", message: missing.length ? `Typography scanner is missing expected terms: ${missing.join(", ")}.` : "Typography scanner covers SwiftUI, UIKit, fixed-size, and Dynamic Type range risks.", evidence: ["scripts/check-swiftui-typography"], remediation: missing.length ? ["Expand typography scanner patterns."] : [] });
+}
+
+const searchableText = requiredSkills.filter(exists).map(read).join("\n");
+const expectedTerms = ["Typography", "Dynamic Type", "VoiceOver", "Simulator", "SwiftUI", "Human Interface Guidelines", "accessibility", "XcodeBuildMCP"];
+const metricScore = expectedTerms.filter((term) => searchableText.includes(term)).length;
+const rubricCriteriaCount = exists("eval/quality-rubric.json") ? (readJson("eval/quality-rubric.json").criteria || []).length : 0;
+const benchmarkText = exists(".plugin-eval/benchmark.json") ? JSON.stringify(readJson(".plugin-eval/benchmark.json")) : "";
+const benchmarkQualityScore = ["typography", "Dynamic Type", "VoiceOver", "SwiftUI", "Simulator", "screenshot", "accessibility"].filter((term) => benchmarkText.includes(term)).length;
+
+console.log(JSON.stringify({
+  checks,
+  metrics: [
+    { id: "ios-design-topic-coverage", category: "ios-design", value: metricScore, unit: `of ${expectedTerms.length} expected terms`, band: metricScore >= 7 ? "good" : metricScore >= 5 ? "moderate" : "weak" },
+    { id: "ios-design-output-quality-rubric-criteria", category: "ios-design", value: rubricCriteriaCount, unit: "criteria", band: rubricCriteriaCount >= 8 ? "good" : rubricCriteriaCount >= 5 ? "moderate" : "weak" },
+    { id: "ios-design-benchmark-quality-coverage", category: "ios-design", value: benchmarkQualityScore, unit: "of 7 expected benchmark topics", band: benchmarkQualityScore >= 6 ? "good" : benchmarkQualityScore >= 4 ? "moderate" : "weak" }
+  ],
+  artifacts: []
+}, null, 2));

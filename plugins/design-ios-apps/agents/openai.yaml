@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design iOS Apps"
+  short_description: "HIG-aware iOS design, SwiftUI planning, accessibility, typography, and Simulator verification"
+  icon_small: "./assets/composerIcon.svg"
+  default_prompt: "Use Design iOS Apps to critique, plan, or verify a SwiftUI iOS app with HIG, accessibility, typography, and Simulator evidence."

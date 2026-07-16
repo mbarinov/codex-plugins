@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design iOS Apps"
+  short_description: "Route iOS design, HIG, typography, accessibility, SwiftUI planning, and Simulator verification"
+  default_prompt: "Use $index to route this iOS design request to the right focused workflow."
